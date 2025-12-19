@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            height: 100vh;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 40%;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .form {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .form h3{
+            text-align: left;
+        }
+        .form button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #e00d0d;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form button:hover {
+            background-color: #ea7a7a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin-top: 5.5rem;
+                padding: 1rem;
+                width: 100%;
+            }
+
+            .form {
+                padding: 1.5rem;
+            }
+
+            .form h1 {
+                font-size: 1.5rem;
+            }
+
+            .form input{width: 90%;
+                padding: 10px;
+                font-size: 14px;
+                font-size: 15px;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            }
+            .form button {
+                width: 70%;
+                padding: 10px;
+                font-size: 14px;
+                font-size: 15px;
+                font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        let generatedOTP;
+
+        function generateOTP() {
+            generatedOTP = Math.floor(Math.random() * 9000 + 1000);
+            document.getElementById("demo").innerHTML =
+                `Your OTP is : ${generatedOTP}`;
+        }
+
+        function verifyOTP() {
+            let enteredOTP = Number(document.getElementById("check").value);
+
+            if (enteredOTP === generatedOTP) {
+                alert("Login Successful ");
+                window.location.href = "website.html"
+            } else {
+                alert("Invalid OTP ");
+            }
+        }
+    </script>
+
+    <div class="container">
+        <div class="form">
+        <h3>Email :</h3>
+        <input type="email" placeholder="Enter email"><br>
+
+        <h3>Password :</h3>
+        <input type="password" placeholder="Enter password"><br><br>
+
+
+        <button onclick="generateOTP()">Generate OTP</button>
+        <p id="demo"></p>
+
+        <input type="number" type="number" placeholder="Enter the OTP" id="check"><br><br>
+
+        <button onclick="verifyOTP()">Sign Up</button>
+    </div>
+    </div>
+
+
+</body>
+
+</html>

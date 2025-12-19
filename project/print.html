@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Ticket</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .ticket {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            
+        }
+
+        h2 {
+            color: #d84e55;
+            text-align: center;
+        }
+
+        .route {
+            font-size: 18px;
+            margin: 20px 0;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .ticket button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #e00d0d;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        h3{
+            text-align: center;
+        }
+
+        #back{
+            padding: 5px;
+            width: 20%;
+            border-radius: 8px;
+            border: none;
+            background-color: #e00d0d;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+
+        }
+        .ticket button:hover {
+            background-color: #ea7a7a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ticket">
+        <a href="website.html"><button id="back">Back</button></a>
+        <h2> Ticket Conformation</h2>
+        <p class="route" id="route"></p>
+        <h3 id="cost"></h3>
+        <button onclick="confirmBooking()">Book Ticket</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const from = params.get("from");
+        const to = params.get("to");
+
+
+        let cost1 = 0;
+        if (from === "Bhubaneswar") {
+            cost1 = 378;
+        } if (from === "Coimbatore") {
+            cost1 = 456;
+        }if(from==="Agra"){
+            cost1=765
+        }if(from==="Ahmedabad"){
+            cost1=672
+        }if(from==="Amritsar"){
+            cost1=167
+        }if(from==="Bangalore"){
+            cost1=289
+        }if(from==="Bhopal"){
+            cost1=245
+        }if(from==="Chandigarh"){
+            cost1=245
+        }if(from==="Chennai"){
+            cost1=342
+        }if(from==="Delhi"){
+            cost1=456
+        }if(from==="Dehradun"){
+            cost1=675
+        }if(from==="Gurgaon"){
+            cost1=987
+        }if(from==="Hyderabad"){
+            cost1=987
+        }if(from==="Indore"){
+            cost1=878
+        }if(from==="Jaipur"){
+            cost1=265
+        }if(from==="Kochi"){
+            cost1=542
+        }if(from==="Kolkata"){
+            cost1=121
+        }if(from==="Lucknow"){
+            cost1=231
+        }if(from==="Madurai"){
+            cost1=376
+        }if(from==="Mumbai"){
+            cost1=102
+        }if(from==="Noida"){
+            cost1=201
+        }if(from==="Nagpur"){
+            cost1=469
+        }if(from==="Pune"){
+            cost1=654
+        }if(from==="Trivandrum"){
+            cost1=189
+        }
+
+
+        let cost2 = 0;
+
+        if (to === "Bhubaneswar") {
+            cost2 = 378
+        } if (to === "Coimbatore") {
+            cost2 = 456
+        }if(to==="Agra"){
+            cost1=765
+        }if(to==="Ahmedabad"){
+            cost1=672
+        }if(to==="Amritsar"){
+            cost1=167
+        }if(to==="Bangalore"){
+            cost1=289
+        }if(to==="Bhopal"){
+            cost1=245
+        }if(to==="Chandigarh"){
+            cost1=245
+        }if(to==="Chennai"){
+            cost1=342
+        }if(to==="Delhi"){
+            cost1=456
+        }if(to==="Dehradun"){
+            cost1=675
+        }if(to==="Gurgaon"){
+            cost1=987
+        }if(to==="Hyderabad"){
+            cost1=987
+        }if(to==="Indore"){
+            cost1=878
+        }if(to==="Jaipur"){
+            cost1=265
+        }if(to==="Kochi"){
+            cost1=542
+        }if(to==="Kolkata"){
+            cost1=121
+        }if(to==="Lucknow"){
+            cost1=231
+        }if(to==="Madurai"){
+            cost1=376
+        }if(to==="Mumbai"){
+            cost1=102
+        }if(to==="Noida"){
+            cost1=201
+        }if(to==="Nagpur"){
+            cost1=469
+        }if(to==="Pune"){
+            cost1=654
+        }if(to==="Trivandrum"){
+            cost1=189
+        }
+
+        document.getElementById("route").innerText =
+            `From ${from}  To ${to}`;
+
+        document.getElementById("cost").innerText = `Total Cost: ₹${cost1 + cost2}`;
+
+        function confirmBooking() {
+        let result = confirm("Do you want to confirm the booking?");
+        if (result) {
+            alert("Booking Successful");
+        } else {
+            alert("Booking Cancelled");
+        }
+    }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedRail Ticket Booking</title>
+    <link rel="stylesheet" href="website.css">
+</head>
+
+<body>
+
+    <script>
+        function booking() {
+            const from = document.getElementById("from").value
+            const to = document.getElementById("to").value
+
+            if (!from || !to) {
+                alert("Select both source and destination")
+            }
+            else {
+                ""
+            }
+            window.location.href = `print.html?from=${from}&to=${to}`;
+
+        }
+    </script>
+    <div class="bg">
+        <header>
+            <div class="logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/RedBus_Logo_%282015-present%29.svg/1200px-RedBus_Logo_%282015-present%29.svg.png"
+                    alt="RedRail Logo">
+                <h1>redRail <sup>New</sup></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="website.html">Home</a></li>
+                    <li><a href="help.html">Help</a></li>
+                    <li><a href="print.html">Print/SMS Ticket</a></li>
+                </ul>
+            </nav>
+        </header>
+        <marquee behavior="alternate" direction="left" >
+                Book your redBus tickets now and travel comfortably!
+            </marquee>
+        <main class="main">
+            <h2>Book Your Ticket</h2>
+
+            <label for="from">From:</label>
+            <input type="text" id="from" placeholder="Enter the source place" list="places">
+
+            <label for="to">To:</label>
+            <input type="text" id="to" placeholder="Enter the destination place" list="places">
+
+            <datalist id="places">
+                <option value="Agra">
+                <option value="Ahmedabad">
+                <option value="Amritsar">
+                <option value="Bangalore">
+                <option value="Bhopal">
+                <option value="Bhubaneswar">
+                <option value="Chandigarh">
+                <option value="Chennai">
+                <option value="Coimbatore">
+                <option value="Delhi">
+                <option value="Dehradun">
+                <option value="Gurgaon">
+                <option value="Hyderabad">
+                <option value="Indore">
+                <option value="Jaipur">
+                <option value="Kochi">
+                <option value="Kolkata">
+                <option value="Lucknow">
+                <option value="Madurai">
+                <option value="Mumbai">
+                <option value="Mysore">
+                <option value="Nagpur">
+                <option value="Noida">
+                <option value="Pune">
+                <option value="Trivandrum">
+            </datalist>
+            <button onclick="booking()">Book Ticket</button>
+        </main>
+    </div>
+</body>
+
+</html>
